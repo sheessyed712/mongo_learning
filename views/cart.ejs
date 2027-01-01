@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Cart</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/">Shop</a>
+    <a href="/products">Products</a>
+    <a href="/cart" class="active">Cart</a>
+    <a href="/admin/add-product">Add Product</a>
+    <a href="/admin/products">Admin Products</a>
+  </nav>
+
+  <main class="grid">
+    <% if (products.length > 0) { %>
+      <% products.forEach(p => { %>
+        <article class="card">
+          <h2><%= p.title %></h2>
+          <p class="price">₹<%= p.price %></p>
+          <p class="desc">Quantity: <%= p.quantity %></p>
+          <div class="actions">
+            <form action="/cart-delete-item" method="POST">
+              <input type="hidden" name="productId" value="<%= p._id %>">
+              <button type="submit" class="btn">Delete</button>
+            </form>
+          </div>
+        </article>
+      <% }) %>
+    <% } else { %>
+      <p>No products in Cart!</p>
+    <% } %>
+  </main>
+</body>
+</html>

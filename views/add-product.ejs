@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= editing ? 'Edit Product' : 'Add Product' %></title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/">Shop</a>
+    <a href="/products">Products</a>
+    <a href="/cart">Cart</a>
+    <a href="/admin/add-product" class="<%= editing ? '' : 'active' %>">Add Product</a>
+    <a href="/admin/products">Admin Products</a>
+  </nav>
+
+  <main class="form-container">
+    <h2 style="margin-bottom: 1rem;"><%= editing ? 'Edit Product' : 'Add a Product' %></h2>
+    <form action="<%= editing ? '/admin/edit-product' : '/admin/add-product' %>" method="POST">
+      <div>
+        <label>Title</label>
+        <input type="text" name="title" value="<%= editing ? product.title : '' %>" required>
+      </div>
+      <div>
+        <label>Price</label>
+        <input type="number" name="price" step="0.01" value="<%= editing ? product.price : '' %>" required>
+      </div>
+      <div>
+        <label>Description</label>
+        <input type="text" name="description" value="<%= editing ? product.description : '' %>" required>
+      </div>
+      <div>
+        <label>Image URL</label>
+        <input type="text" name="imageUrl" value="<%= editing ? product.imageUrl : '' %>">
+      </div>
+      <% if (editing) { %>
+        <input type="hidden" name="productId" value="<%= product._id %>">
+      <% } %>
+      <button type="submit" class="btn"><%= editing ? 'Update Product' : 'Add Product' %></button>
+    </form>
+  </main>
+</body>
+</html>

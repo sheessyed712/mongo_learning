@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Products</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/">Shop</a>
+    <a href="/products">Products</a>
+    <a href="/cart">Cart</a>
+    <a href="/admin/add-product">Add Product</a>
+    <a href="/admin/products" class="active">Admin Products</a>
+  </nav>
+
+  <main class="grid">
+    <% if (products.length > 0) { %>
+      <% products.forEach(product => { %>
+        <article class="card">
+          <h2><%= product.title %></h2>
+          <img src="<%= product.imageUrl || 'https://via.placeholder.com/300x180' %>" alt="<%= product.title %>">
+          <p class="price">₹<%= product.price %></p>
+          <p class="desc"><%= product.description %></p>
+          <div class="actions">
+            <a href="/admin/edit-product/<%= product._id %>?edit=true" class="btn">Edit</a>
+            <form action="/admin/delete-product" method="POST">
+              <input type="hidden" name="productId" value="<%= product._id %>">
+              <button type="submit" class="btn">Delete</button>
+            </form>
+          </div>
+        </article>
+      <% }) %>
+    <% } else { %>
+      <p>No products found.</p>
+    <% } %>
+  </main>
+</body>
+</html>
