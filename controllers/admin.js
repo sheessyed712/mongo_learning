@@ -128,3 +128,25 @@ export const postCartDeleteProduct = async (req, res) => {
     res.status(500).send('Failed to delete item from cart');
   }
 };
+
+
+export const postOrder = async (req, res) => {
+  try {
+    await req.user.addOrder();
+    res.redirect('/orders');
+  } catch (err) {
+    console.log(err);
+    res.status(500).send('Failed to place order');
+  }
+};
+
+export const getOrders = async (req, res) => {
+  try {
+    const orders = await req.user.getOrders();
+    console.log('User Orders:', orders); // Task 3: console log the orders
+    res.render('orders', { orders });
+  } catch (err) {
+    console.log(err);
+    res.status(500).send('Failed to fetch orders');
+  }
+};

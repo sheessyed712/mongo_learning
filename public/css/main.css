@@ -158,3 +158,31 @@ body {
   border: 1px solid #ccc;
   border-radius: 4px;
 }
+
+/* Orders Page */
+.order-card {
+  background: white;
+  padding: 1.2rem;
+  margin-bottom: 1.5rem;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.order-card h3 {
+  font-size: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.order-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.order-items li {
+  border: 1px solid #004d4d;
+  padding: 0.5rem 0.8rem;
+  margin-bottom: 0.5rem;
+  color: #004d4d;
+  font-size: 0.95rem;
+}

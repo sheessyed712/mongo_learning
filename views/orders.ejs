@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Orders</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/">Shop</a>
+    <a href="/products">Products</a>
+    <a href="/cart">Cart</a>
+    <a href="/orders" class="active">Orders</a>
+    <a href="/admin/add-product">Add Product</a>
+    <a href="/admin/products">Admin Products</a>
+  </nav>
+
+  <main style="max-width: 900px; margin: 2rem auto; padding: 0 1rem;">
+    <% if (orders.length > 0) { %>
+      <% orders.forEach(order => { %>
+        <div class="order-card">
+          <h3>Order - # <%= order._id %></h3>
+          <ul class="order-items">
+            <% order.items.forEach(product => { %>
+              <li><%= product.title %> (<%= product.quantity %>)</li>
+            <% }) %>
+          </ul>
+        </div>
+      <% }) %>
+    <% } else { %>
+      <p>Nothing there! Place an order from your cart.</p>
+    <% } %>
+  </main>
+</body>
+</html>
